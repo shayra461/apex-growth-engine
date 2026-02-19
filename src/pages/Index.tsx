@@ -3,10 +3,13 @@ import HeroSection from "@/components/HeroSection";
 import AnimatedSection from "@/components/AnimatedSection";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import homeHero from "@/assets/home-hero.jpg";
+import problemsImg from "@/assets/problems.jpg";
 import {
   Target, TrendingUp, Users, Shield, Lightbulb, ArrowRight,
   CheckCircle, ChevronRight, Star, BarChart3, Cog, Rocket,
+  XCircle, AlertTriangle, Compass, UserMinus, DollarSign,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import { useState } from "react";
 
 const services = [
@@ -18,11 +21,11 @@ const services = [
 ];
 
 const problems = [
-  "Struggling to grow revenue consistently",
-  "Overwhelmed by operational complexity",
-  "Lack of a clear strategic direction",
-  "Difficulty retaining and acquiring clients",
-  "Inefficient processes draining profits",
+  { icon: DollarSign, title: "Revenue Stagnation", desc: "Struggling to grow revenue consistently despite working harder than ever." },
+  { icon: AlertTriangle, title: "Operational Chaos", desc: "Overwhelmed by complexity, firefighting issues instead of building systems." },
+  { icon: Compass, title: "No Clear Direction", desc: "Lack of a clear strategic vision to guide decisions and growth." },
+  { icon: UserMinus, title: "Client Churn", desc: "Difficulty retaining existing clients and acquiring new ones profitably." },
+  { icon: XCircle, title: "Profit Leaks", desc: "Inefficient processes silently draining your margins and cash flow." },
 ];
 
 const steps = [
@@ -57,26 +60,68 @@ const Index = () => {
         </Link>
       </HeroSection>
 
-      {/* Problem Statement */}
-      <section className="section-padding section-cream">
-        <div className="container mx-auto max-w-5xl">
-          <AnimatedSection>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground text-center">
-              Sound Familiar?
-            </h2>
-            <p className="text-center text-muted-foreground mt-4 max-w-2xl mx-auto">
-              Most small business owners face the same roadblocks. You're not alone.
-            </p>
-          </AnimatedSection>
-          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {problems.map((p, i) => (
-              <AnimatedSection key={i} delay={i * 0.1}>
-                <div className="glass-card rounded-lg p-6 hover-lift flex items-start gap-3">
-                  <CheckCircle className="text-primary mt-1 flex-shrink-0" size={20} />
-                  <span className="text-foreground font-medium">{p}</span>
+      {/* Problem Statement - Split Layout */}
+      <section className="section-padding section-dark overflow-hidden">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Image Side */}
+            <AnimatedSection direction="left">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                <motion.img
+                  src={problemsImg}
+                  alt="Business challenges"
+                  className="w-full h-[400px] lg:h-[550px] object-cover"
+                  loading="lazy"
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.6 }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-dark-foreground/90 font-serif text-xl italic">
+                    "Every challenge is an opportunity waiting for the right strategy."
+                  </p>
                 </div>
+              </div>
+            </AnimatedSection>
+
+            {/* Content Side */}
+            <div>
+              <AnimatedSection direction="right">
+                <span className="text-gradient-gold uppercase tracking-widest text-sm font-semibold">The Challenge</span>
+                <h2 className="text-3xl md:text-4xl font-serif font-bold text-dark-foreground mt-3 leading-tight">
+                  Sound Familiar?
+                </h2>
+                <p className="text-dark-foreground/60 mt-3 leading-relaxed">
+                  Most small business owners face the same roadblocks. You're not alone — and there's a way forward.
+                </p>
               </AnimatedSection>
-            ))}
+
+              <div className="mt-8 space-y-4">
+                {problems.map((p, i) => (
+                  <AnimatedSection key={i} delay={i * 0.12} direction="right">
+                    <motion.div
+                      className="glass-card-dark rounded-xl p-5 flex items-start gap-4 cursor-pointer group"
+                      whileHover={{ x: 8, scale: 1.02 }}
+                      transition={{ duration: 0.25 }}
+                    >
+                      <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-destructive/15 flex items-center justify-center group-hover:bg-destructive/25 transition-colors">
+                        <p.icon size={20} className="text-destructive" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-dark-foreground text-sm">{p.title}</h4>
+                        <p className="text-dark-foreground/50 text-xs mt-1 leading-relaxed">{p.desc}</p>
+                      </div>
+                    </motion.div>
+                  </AnimatedSection>
+                ))}
+              </div>
+
+              <AnimatedSection delay={0.7} direction="right">
+                <Link to="/contact" className="btn-gold mt-8 inline-flex items-center gap-2 text-sm">
+                  Get Expert Help <ArrowRight size={16} />
+                </Link>
+              </AnimatedSection>
+            </div>
           </div>
         </div>
       </section>
