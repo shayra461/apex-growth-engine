@@ -36,7 +36,7 @@ const Navbar = () => {
     >
       <div className="container mx-auto flex items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logo} alt="Apex SVC Consulting" className="h-12 md:h-14" />
+          <img src={logo} alt="Apex SVC Consulting" className="h-16 md:h-20 w-auto" />
         </Link>
 
         {/* Desktop Nav */}

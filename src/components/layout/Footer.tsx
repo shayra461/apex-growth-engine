@@ -8,7 +8,7 @@ const Footer = () => (
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
         {/* Brand */}
         <div className="space-y-4">
-          <img src={logo} alt="Apex SVC Consulting" className="h-14" />
+          <img src={logo} alt="Apex SVC Consulting" className="h-20 w-auto" />
           <p className="text-dark-foreground/70 text-sm leading-relaxed">
             Helping small businesses scale with clarity, strategy, and confidence. Your growth partner.
           </p>
