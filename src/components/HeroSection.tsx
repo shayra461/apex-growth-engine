@@ -9,7 +9,7 @@ interface Props {
 }
 
 const HeroSection = ({ bgImage, title, subtitle, children }: Props) => (
-  <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+  <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-32">
     {/* Background with parallax-like effect */}
     <motion.div
       className="absolute inset-0 bg-cover bg-center"

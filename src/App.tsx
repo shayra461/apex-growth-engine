@@ -20,7 +20,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <BrowserRouter basename="/apex-growth-engine">
         <Navbar />
         <Routes>
           <Route path="/" element={<Index />} />
