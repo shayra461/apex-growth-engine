@@ -156,25 +156,77 @@ const Index = () => {
       </section>
 
       {/* Services */}
-      <section className="section-padding">
-        <div className="container mx-auto max-w-6xl">
+      <section className="section-padding relative overflow-hidden">
+        {/* Decorative background elements */}
+        <div className="absolute top-20 right-0 w-[400px] h-[400px] rounded-full bg-primary/5 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-gold/5 blur-3xl pointer-events-none" />
+
+        <div className="container mx-auto max-w-6xl relative z-10">
           <AnimatedSection>
-            <div className="text-center">
+            <div className="text-center mb-4">
               <span className="text-primary uppercase tracking-widest text-sm font-semibold">What We Do</span>
-              <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mt-4">Core Services</h2>
+              <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mt-4">Core Services</h2>
+              <p className="text-muted-foreground mt-3 max-w-xl mx-auto">
+                Tailored solutions designed to solve your most pressing business challenges.
+              </p>
             </div>
           </AnimatedSection>
-          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((s, i) => (
-              <AnimatedSection key={i} delay={i * 0.1}>
-                <div className="glass-card rounded-xl p-8 hover-lift group cursor-pointer">
-                  <s.icon className="text-primary group-hover:text-gold transition-colors" size={32} />
-                  <h3 className="text-xl font-serif font-bold text-foreground mt-4">{s.title}</h3>
-                  <p className="text-muted-foreground mt-2 text-sm">{s.desc}</p>
-                  <Link to="/services" className="mt-4 inline-flex items-center gap-1 text-primary text-sm font-medium group-hover:text-gold transition-colors">
-                    Learn More <ChevronRight size={14} />
+
+          {/* Top row - 3 cards */}
+          <div className="mt-14 grid md:grid-cols-3 gap-6">
+            {services.slice(0, 3).map((s, i) => (
+              <AnimatedSection key={i} delay={i * 0.12}>
+                <motion.div
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  transition={{ duration: 0.3 }}
+                  className="group relative bg-card rounded-2xl p-8 border border-border/60 hover:border-primary/30 hover:shadow-xl transition-all duration-500 h-full"
+                >
+                  {/* Service number */}
+                  <span className="absolute top-6 right-6 text-5xl font-serif font-bold text-primary/8 select-none">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 group-hover:bg-primary/15 flex items-center justify-center transition-colors duration-300 mb-6">
+                    <s.icon className="text-primary group-hover:text-gold transition-colors duration-300" size={28} />
+                  </div>
+                  <h3 className="text-xl font-serif font-bold text-foreground">{s.title}</h3>
+                  <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{s.desc}</p>
+                  <Link
+                    to="/services"
+                    className="mt-6 inline-flex items-center gap-1.5 text-primary text-sm font-semibold group-hover:text-gold transition-colors duration-300"
+                  >
+                    Learn More <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </Link>
-                </div>
+                </motion.div>
+              </AnimatedSection>
+            ))}
+          </div>
+
+          {/* Bottom row - 2 cards centered */}
+          <div className="mt-6 grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {services.slice(3).map((s, i) => (
+              <AnimatedSection key={i + 3} delay={(i + 3) * 0.12}>
+                <motion.div
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  transition={{ duration: 0.3 }}
+                  className="group relative bg-card rounded-2xl p-8 border border-border/60 hover:border-primary/30 hover:shadow-xl transition-all duration-500 h-full"
+                >
+                  <span className="absolute top-6 right-6 text-5xl font-serif font-bold text-primary/8 select-none">
+                    {String(i + 4).padStart(2, "0")}
+                  </span>
+
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 group-hover:bg-primary/15 flex items-center justify-center transition-colors duration-300 mb-6">
+                    <s.icon className="text-primary group-hover:text-gold transition-colors duration-300" size={28} />
+                  </div>
+                  <h3 className="text-xl font-serif font-bold text-foreground">{s.title}</h3>
+                  <p className="text-muted-foreground mt-3 text-sm leading-relaxed">{s.desc}</p>
+                  <Link
+                    to="/services"
+                    className="mt-6 inline-flex items-center gap-1.5 text-primary text-sm font-semibold group-hover:text-gold transition-colors duration-300"
+                  >
+                    Learn More <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </motion.div>
               </AnimatedSection>
             ))}
           </div>
