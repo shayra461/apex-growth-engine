@@ -10,7 +10,7 @@ import {
   XCircle, AlertTriangle, Compass, UserMinus, DollarSign,
 } from "lucide-react";
 import { motion } from "framer-motion";
-import { useState } from "react";
+
 
 const services = [
   { icon: Target, title: "Business Strategy", desc: "Clear roadmaps to scale profitably and sustainably." },
@@ -36,13 +36,12 @@ const steps = [
 ];
 
 const testimonials = [
-  { name: "Sarah Mitchell", role: "CEO, GreenLeaf Co.", text: "Apex SVC transformed our operations. Revenue grew 40% in 6 months." },
-  { name: "James Carter", role: "Founder, TechStart", text: "Their strategic clarity gave us the confidence to scale. Best investment we've made." },
-  { name: "Maria Gonzalez", role: "COO, BrightPath", text: "Professional, insightful, and results-driven. They truly understand SMEs." },
+  { name: "Sarah Mitchell", role: "CEO, GreenLeaf Co.", text: "Apex SVC transformed our operations completely. Revenue grew 40% in just 6 months — results we never thought possible.", metric: "40%", metricLabel: "Revenue Growth", initials: "SM" },
+  { name: "James Carter", role: "Founder, TechStart", text: "Their strategic clarity gave us the confidence to scale. Best investment we've ever made for our business.", metric: "3x", metricLabel: "Business Scale", initials: "JC" },
+  { name: "Maria Gonzalez", role: "COO, BrightPath", text: "Professional, insightful, and results-driven. They truly understand the challenges SMEs face every day.", metric: "95%", metricLabel: "Client Satisfaction", initials: "MG" },
 ];
 
 const Index = () => {
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
 
   return (
     <main>
@@ -218,40 +217,100 @@ const Index = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="section-padding">
-        <div className="container mx-auto max-w-4xl text-center">
+      <section className="section-padding relative overflow-hidden">
+        {/* Decorative background */}
+        <div className="absolute top-0 left-0 w-72 h-72 bg-primary/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl translate-x-1/3 translate-y-1/3" />
+
+        <div className="container mx-auto max-w-6xl relative z-10">
           <AnimatedSection>
-            <span className="text-primary uppercase tracking-widest text-sm font-semibold">Testimonials</span>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mt-4">What Our Clients Say</h2>
-          </AnimatedSection>
-          <AnimatedSection delay={0.2}>
-            <div className="mt-12 glass-card rounded-xl p-10">
-              <div className="flex justify-center gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={18} className="text-gold fill-gold" />
-                ))}
-              </div>
-              <p className="text-lg md:text-xl text-foreground italic leading-relaxed">
-                "{testimonials[activeTestimonial].text}"
+            <div className="text-center mb-16">
+              <span className="text-primary uppercase tracking-widest text-sm font-semibold">Testimonials</span>
+              <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mt-4">
+                What Our Clients Say
+              </h2>
+              <p className="text-muted-foreground mt-3 max-w-lg mx-auto">
+                Real results from real business owners who trusted us with their growth.
               </p>
-              <div className="mt-6">
-                <div className="font-serif font-bold text-foreground">{testimonials[activeTestimonial].name}</div>
-                <div className="text-muted-foreground text-sm">{testimonials[activeTestimonial].role}</div>
-              </div>
-              <div className="flex justify-center gap-2 mt-6">
-                {testimonials.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActiveTestimonial(i)}
-                    className={`w-3 h-3 rounded-full transition-all ${
-                      i === activeTestimonial ? "bg-gold w-8" : "bg-muted"
-                    }`}
-                    aria-label={`Testimonial ${i + 1}`}
-                  />
-                ))}
-              </div>
             </div>
           </AnimatedSection>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((t, i) => (
+              <AnimatedSection key={i} delay={i * 0.15}>
+                <motion.div
+                  className={`relative rounded-2xl p-8 h-full flex flex-col ${
+                    i === 1
+                      ? "section-dark border border-gold/20 md:-mt-4 md:mb-4 shadow-2xl"
+                      : "glass-card border border-border/50"
+                  }`}
+                  whileHover={{ y: -6, scale: 1.02 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {/* Large quote mark */}
+                  <div className={`text-6xl font-serif leading-none mb-2 ${
+                    i === 1 ? "text-gold/30" : "text-primary/15"
+                  }`}>
+                    "
+                  </div>
+
+                  {/* Quote */}
+                  <p className={`text-base leading-relaxed flex-1 ${
+                    i === 1 ? "text-dark-foreground/80" : "text-foreground/80"
+                  }`}>
+                    {t.text}
+                  </p>
+
+                  {/* Metric highlight */}
+                  <div className={`mt-6 py-3 px-4 rounded-lg ${
+                    i === 1 ? "bg-gold/10 border border-gold/20" : "bg-primary/5 border border-primary/10"
+                  }`}>
+                    <div className={`text-2xl font-serif font-bold ${
+                      i === 1 ? "text-gradient-gold" : "text-primary"
+                    }`}>
+                      {t.metric}
+                    </div>
+                    <div className={`text-xs uppercase tracking-wider mt-0.5 ${
+                      i === 1 ? "text-dark-foreground/50" : "text-muted-foreground"
+                    }`}>
+                      {t.metricLabel}
+                    </div>
+                  </div>
+
+                  {/* Divider */}
+                  <div className={`mt-6 pt-5 border-t flex items-center gap-4 ${
+                    i === 1 ? "border-gold/15" : "border-border/50"
+                  }`}>
+                    {/* Avatar */}
+                    <div className={`w-12 h-12 rounded-full flex items-center justify-center font-serif font-bold text-sm ${
+                      i === 1
+                        ? "gradient-gold text-dark"
+                        : "bg-primary text-primary-foreground"
+                    }`}>
+                      {t.initials}
+                    </div>
+                    <div>
+                      <div className={`font-semibold text-sm ${
+                        i === 1 ? "text-dark-foreground" : "text-foreground"
+                      }`}>
+                        {t.name}
+                      </div>
+                      <div className={`text-xs ${
+                        i === 1 ? "text-dark-foreground/50" : "text-muted-foreground"
+                      }`}>
+                        {t.role}
+                      </div>
+                    </div>
+                    <div className="ml-auto flex gap-0.5">
+                      {[...Array(5)].map((_, j) => (
+                        <Star key={j} size={12} className="text-gold fill-gold" />
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatedSection>
+            ))}
+          </div>
         </div>
       </section>
 
