@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import HeroSection from "@/components/HeroSection";
 import AnimatedSection from "@/components/AnimatedSection";
-import heroBg from "@/assets/hero-bg.jpg";
+import blogHero from "@/assets/blog-hero.jpg";
 import { ArrowRight, Clock, Tag } from "lucide-react";
 import { useState } from "react";
 
@@ -23,7 +23,7 @@ const Blog = () => {
   return (
     <main>
       <HeroSection
-        bgImage={heroBg}
+        bgImage={blogHero}
         title="Insights for Ambitious Business Owners"
         subtitle="Expert articles, strategies, and resources to help you grow your business with confidence."
       />

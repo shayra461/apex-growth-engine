@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import HeroSection from "@/components/HeroSection";
 import AnimatedSection from "@/components/AnimatedSection";
 import AnimatedCounter from "@/components/AnimatedCounter";
-import heroBg from "@/assets/hero-bg.jpg";
+import homeHero from "@/assets/home-hero.jpg";
 import {
   Target, TrendingUp, Users, Shield, Lightbulb, ArrowRight,
   CheckCircle, ChevronRight, Star, BarChart3, Cog, Rocket,
@@ -45,7 +45,7 @@ const Index = () => {
     <main>
       {/* Hero */}
       <HeroSection
-        bgImage={heroBg}
+        bgImage={homeHero}
         title="Helping Small Businesses Scale with Clarity, Strategy & Confidence"
         subtitle="We partner with ambitious business owners to unlock growth, optimize operations, and build sustainable profitability."
       >

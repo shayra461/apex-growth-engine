@@ -18,7 +18,8 @@ const HeroSection = ({ bgImage, title, subtitle, children }: Props) => (
       animate={{ scale: 1 }}
       transition={{ duration: 1.5, ease: "easeOut" }}
     />
-    <div className="absolute inset-0 hero-overlay" />
+    <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/80" />
+    <div className="absolute inset-0 bg-gradient-to-r from-primary/40 to-transparent" />
 
     <div className="relative z-10 container mx-auto px-4 text-center max-w-4xl">
       <motion.h1
