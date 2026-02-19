@@ -1,6 +1,6 @@
 import HeroSection from "@/components/HeroSection";
 import AnimatedSection from "@/components/AnimatedSection";
-import heroBg from "@/assets/hero-bg.jpg";
+import contactHero from "@/assets/contact-hero.jpg";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { useState } from "react";
 
@@ -15,7 +15,7 @@ const Contact = () => {
   return (
     <main>
       <HeroSection
-        bgImage={heroBg}
+        bgImage={contactHero}
         title="Let's Grow Your Business Together"
         subtitle="Schedule a free strategy call and take the first step toward profitable, sustainable growth."
       />
