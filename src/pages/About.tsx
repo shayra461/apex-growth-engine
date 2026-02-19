@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import HeroSection from "@/components/HeroSection";
 import AnimatedSection from "@/components/AnimatedSection";
 import aboutHero from "@/assets/about-hero.jpg";
-import { Heart, Eye, Compass, Award, Users, Zap } from "lucide-react";
+import { Heart, Eye, Compass, Award, Users, Zap, Target, Rocket, Sparkles } from "lucide-react";
 
 const values = [
   { icon: Heart, title: "Integrity", desc: "Honest, transparent partnerships built on trust." },
@@ -45,24 +46,72 @@ const About = () => (
     </section>
 
     {/* Mission & Vision */}
-    <section className="section-padding section-dark">
-      <div className="container mx-auto max-w-5xl">
-        <div className="grid md:grid-cols-2 gap-12">
+    <section className="section-padding section-dark relative overflow-hidden">
+      {/* Decorative background elements */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-gold/5 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl pointer-events-none" />
+      
+      <div className="container mx-auto max-w-6xl relative z-10">
+        <AnimatedSection>
+          <div className="text-center mb-16">
+            <span className="text-gold uppercase tracking-widest text-sm font-semibold">What We Stand For</span>
+            <h2 className="text-3xl md:text-5xl font-serif font-bold text-dark-foreground mt-4">
+              Purpose-Driven <span className="text-gradient-gold">Consulting</span>
+            </h2>
+          </div>
+        </AnimatedSection>
+
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
           <AnimatedSection direction="left">
-            <div className="glass-card-dark rounded-xl p-10">
-              <h3 className="text-2xl font-serif font-bold text-gradient-gold">Our Mission</h3>
-              <p className="mt-4 text-dark-foreground/70 leading-relaxed">
-                To empower small businesses with actionable strategies, operational clarity, and the confidence to achieve sustainable, profitable growth.
-              </p>
-            </div>
+            <motion.div
+              whileHover={{ y: -6, scale: 1.02 }}
+              transition={{ duration: 0.3 }}
+              className="relative group h-full"
+            >
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-gold/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="glass-card-dark rounded-2xl p-10 md:p-12 h-full relative border border-gold/10 group-hover:border-gold/30 transition-colors duration-500">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-14 h-14 rounded-xl gradient-gold flex items-center justify-center shrink-0">
+                    <Target className="text-dark" size={28} />
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-serif font-bold text-gradient-gold">Our Mission</h3>
+                </div>
+                <div className="w-16 h-1 gradient-gold rounded-full mb-6" />
+                <p className="text-dark-foreground/80 leading-relaxed text-lg">
+                  To empower small businesses with actionable strategies, operational clarity, and the confidence to achieve sustainable, profitable growth.
+                </p>
+                <div className="mt-8 flex items-center gap-3 text-gold/60 text-sm">
+                  <Sparkles size={16} />
+                  <span className="uppercase tracking-wider font-medium">Empowering Growth</span>
+                </div>
+              </div>
+            </motion.div>
           </AnimatedSection>
+
           <AnimatedSection direction="right">
-            <div className="glass-card-dark rounded-xl p-10">
-              <h3 className="text-2xl font-serif font-bold text-gradient-gold">Our Vision</h3>
-              <p className="mt-4 text-dark-foreground/70 leading-relaxed">
-                To be the most trusted growth partner for ambitious small businesses worldwide, transforming potential into performance.
-              </p>
-            </div>
+            <motion.div
+              whileHover={{ y: -6, scale: 1.02 }}
+              transition={{ duration: 0.3 }}
+              className="relative group h-full"
+            >
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-gold/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="glass-card-dark rounded-2xl p-10 md:p-12 h-full relative border border-gold/10 group-hover:border-gold/30 transition-colors duration-500">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-14 h-14 rounded-xl gradient-gold flex items-center justify-center shrink-0">
+                    <Rocket className="text-dark" size={28} />
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-serif font-bold text-gradient-gold">Our Vision</h3>
+                </div>
+                <div className="w-16 h-1 gradient-gold rounded-full mb-6" />
+                <p className="text-dark-foreground/80 leading-relaxed text-lg">
+                  To be the most trusted growth partner for ambitious small businesses worldwide, transforming potential into performance.
+                </p>
+                <div className="mt-8 flex items-center gap-3 text-gold/60 text-sm">
+                  <Sparkles size={16} />
+                  <span className="uppercase tracking-wider font-medium">Transforming Potential</span>
+                </div>
+              </div>
+            </motion.div>
           </AnimatedSection>
         </div>
       </div>
