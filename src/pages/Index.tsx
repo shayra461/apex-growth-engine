@@ -1,13 +1,258 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Link } from "react-router-dom";
+import HeroSection from "@/components/HeroSection";
+import AnimatedSection from "@/components/AnimatedSection";
+import AnimatedCounter from "@/components/AnimatedCounter";
+import heroBg from "@/assets/hero-bg.jpg";
+import {
+  Target, TrendingUp, Users, Shield, Lightbulb, ArrowRight,
+  CheckCircle, ChevronRight, Star, BarChart3, Cog, Rocket,
+} from "lucide-react";
+import { useState } from "react";
+
+const services = [
+  { icon: Target, title: "Business Strategy", desc: "Clear roadmaps to scale profitably and sustainably." },
+  { icon: Cog, title: "Operational Optimization", desc: "Streamline processes to maximize efficiency and cut waste." },
+  { icon: TrendingUp, title: "Revenue Growth", desc: "Data-driven strategies to boost your bottom line." },
+  { icon: BarChart3, title: "Process Improvement", desc: "Transform workflows for measurable performance gains." },
+  { icon: Rocket, title: "Scaling Advisory", desc: "Expert guidance to take your business to the next level." },
+];
+
+const problems = [
+  "Struggling to grow revenue consistently",
+  "Overwhelmed by operational complexity",
+  "Lack of a clear strategic direction",
+  "Difficulty retaining and acquiring clients",
+  "Inefficient processes draining profits",
+];
+
+const steps = [
+  { num: "01", title: "Discovery Call", desc: "We learn about your business, goals, and challenges." },
+  { num: "02", title: "Strategic Assessment", desc: "Deep-dive analysis of your operations and market position." },
+  { num: "03", title: "Custom Roadmap", desc: "A tailored growth strategy built for your unique needs." },
+  { num: "04", title: "Implementation", desc: "Hands-on support to execute and optimize the plan." },
+];
+
+const testimonials = [
+  { name: "Sarah Mitchell", role: "CEO, GreenLeaf Co.", text: "Apex SVC transformed our operations. Revenue grew 40% in 6 months." },
+  { name: "James Carter", role: "Founder, TechStart", text: "Their strategic clarity gave us the confidence to scale. Best investment we've made." },
+  { name: "Maria Gonzalez", role: "COO, BrightPath", text: "Professional, insightful, and results-driven. They truly understand SMEs." },
+];
 
 const Index = () => {
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <main>
+      {/* Hero */}
+      <HeroSection
+        bgImage={heroBg}
+        title="Helping Small Businesses Scale with Clarity, Strategy & Confidence"
+        subtitle="We partner with ambitious business owners to unlock growth, optimize operations, and build sustainable profitability."
+      >
+        <Link to="/contact" className="btn-gold">
+          Book Free Consultation
+        </Link>
+        <Link to="/services" className="btn-outline-gold">
+          Explore Services
+        </Link>
+      </HeroSection>
+
+      {/* Problem Statement */}
+      <section className="section-padding section-cream">
+        <div className="container mx-auto max-w-5xl">
+          <AnimatedSection>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground text-center">
+              Sound Familiar?
+            </h2>
+            <p className="text-center text-muted-foreground mt-4 max-w-2xl mx-auto">
+              Most small business owners face the same roadblocks. You're not alone.
+            </p>
+          </AnimatedSection>
+          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {problems.map((p, i) => (
+              <AnimatedSection key={i} delay={i * 0.1}>
+                <div className="glass-card rounded-lg p-6 hover-lift flex items-start gap-3">
+                  <CheckCircle className="text-primary mt-1 flex-shrink-0" size={20} />
+                  <span className="text-foreground font-medium">{p}</span>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Solution */}
+      <section className="section-padding section-dark">
+        <div className="container mx-auto max-w-5xl text-center">
+          <AnimatedSection>
+            <span className="text-gradient-gold uppercase tracking-widest text-sm font-semibold">Our Solution</span>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-dark-foreground mt-4">
+              Strategic Consulting That Delivers Results
+            </h2>
+            <p className="mt-4 text-dark-foreground/70 max-w-2xl mx-auto">
+              We don't just advise — we partner with you to implement strategies that drive real, measurable growth.
+            </p>
+          </AnimatedSection>
+          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              { icon: Lightbulb, title: "Clarity", desc: "We cut through the noise and bring focus to what matters most." },
+              { icon: Shield, title: "Confidence", desc: "Data-backed strategies that give you certainty in your decisions." },
+              { icon: TrendingUp, title: "Growth", desc: "Sustainable scaling frameworks proven across industries." },
+            ].map((item, i) => (
+              <AnimatedSection key={i} delay={i * 0.15}>
+                <div className="glass-card-dark rounded-xl p-8 hover-lift text-center">
+                  <item.icon className="mx-auto text-gold mb-4" size={36} />
+                  <h3 className="text-xl font-serif font-bold text-dark-foreground">{item.title}</h3>
+                  <p className="text-dark-foreground/60 mt-2 text-sm">{item.desc}</p>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="section-padding">
+        <div className="container mx-auto max-w-6xl">
+          <AnimatedSection>
+            <div className="text-center">
+              <span className="text-primary uppercase tracking-widest text-sm font-semibold">What We Do</span>
+              <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mt-4">Core Services</h2>
+            </div>
+          </AnimatedSection>
+          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((s, i) => (
+              <AnimatedSection key={i} delay={i * 0.1}>
+                <div className="glass-card rounded-xl p-8 hover-lift group cursor-pointer">
+                  <s.icon className="text-primary group-hover:text-gold transition-colors" size={32} />
+                  <h3 className="text-xl font-serif font-bold text-foreground mt-4">{s.title}</h3>
+                  <p className="text-muted-foreground mt-2 text-sm">{s.desc}</p>
+                  <Link to="/services" className="mt-4 inline-flex items-center gap-1 text-primary text-sm font-medium group-hover:text-gold transition-colors">
+                    Learn More <ChevronRight size={14} />
+                  </Link>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="section-padding section-dark">
+        <div className="container mx-auto max-w-4xl">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <AnimatedCounter end={150} suffix="+" label="Clients Served" />
+            <AnimatedCounter end={95} suffix="%" label="Success Rate" />
+            <AnimatedCounter end={10} suffix="+" label="Years Experience" />
+            <AnimatedCounter end={40} suffix="%" label="Avg. Revenue Growth" />
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="section-padding section-cream">
+        <div className="container mx-auto max-w-5xl">
+          <AnimatedSection>
+            <div className="text-center">
+              <span className="text-primary uppercase tracking-widest text-sm font-semibold">How It Works</span>
+              <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mt-4">Our Proven Process</h2>
+            </div>
+          </AnimatedSection>
+          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {steps.map((s, i) => (
+              <AnimatedSection key={i} delay={i * 0.15}>
+                <div className="text-center">
+                  <div className="text-5xl font-serif font-bold text-gradient-gold">{s.num}</div>
+                  <h3 className="text-lg font-serif font-bold text-foreground mt-4">{s.title}</h3>
+                  <p className="text-muted-foreground mt-2 text-sm">{s.desc}</p>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="section-padding">
+        <div className="container mx-auto max-w-4xl text-center">
+          <AnimatedSection>
+            <span className="text-primary uppercase tracking-widest text-sm font-semibold">Testimonials</span>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mt-4">What Our Clients Say</h2>
+          </AnimatedSection>
+          <AnimatedSection delay={0.2}>
+            <div className="mt-12 glass-card rounded-xl p-10">
+              <div className="flex justify-center gap-1 mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} size={18} className="text-gold fill-gold" />
+                ))}
+              </div>
+              <p className="text-lg md:text-xl text-foreground italic leading-relaxed">
+                "{testimonials[activeTestimonial].text}"
+              </p>
+              <div className="mt-6">
+                <div className="font-serif font-bold text-foreground">{testimonials[activeTestimonial].name}</div>
+                <div className="text-muted-foreground text-sm">{testimonials[activeTestimonial].role}</div>
+              </div>
+              <div className="flex justify-center gap-2 mt-6">
+                {testimonials.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveTestimonial(i)}
+                    className={`w-3 h-3 rounded-full transition-all ${
+                      i === activeTestimonial ? "bg-gold w-8" : "bg-muted"
+                    }`}
+                    aria-label={`Testimonial ${i + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="section-padding section-dark">
+        <div className="container mx-auto max-w-3xl text-center">
+          <AnimatedSection>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-dark-foreground">
+              Ready to Transform Your Business?
+            </h2>
+            <p className="mt-4 text-dark-foreground/70 max-w-xl mx-auto">
+              Schedule a free strategy call and discover how we can help you grow profitably.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/contact" className="btn-gold inline-flex items-center gap-2">
+                Book Free Consultation <ArrowRight size={18} />
+              </Link>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Lead Capture */}
+      <section className="section-padding section-cream">
+        <div className="container mx-auto max-w-xl text-center">
+          <AnimatedSection>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">
+              Get Your Free Growth Assessment
+            </h2>
+            <p className="mt-3 text-muted-foreground text-sm">
+              Enter your email and we'll send you a personalized business growth checklist.
+            </p>
+            <form className="mt-8 flex flex-col sm:flex-row gap-3" onSubmit={(e) => e.preventDefault()}>
+              <input
+                type="email"
+                placeholder="your@email.com"
+                className="flex-1 px-4 py-3 rounded-md border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+              <button type="submit" className="btn-gold whitespace-nowrap">
+                Get Free Guide
+              </button>
+            </form>
+          </AnimatedSection>
+        </div>
+      </section>
+    </main>
   );
 };
 
